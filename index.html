@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Script Length</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>Script Length</h1>
+        <p class="subtitle">Estimate how long your video script will take to read aloud.</p>
+      </header>
+
+      <section class="results" aria-live="polite">
+        <div class="duration">
+          <span class="duration-value" id="duration-minutes">0</span>
+          <span class="duration-unit">min</span>
+          <span class="duration-separator">·</span>
+          <span class="duration-secondary" id="duration-seconds">0 sec</span>
+        </div>
+        <dl class="stats">
+          <div class="stat">
+            <dt>Words</dt>
+            <dd id="word-count">0</dd>
+          </div>
+          <div class="stat">
+            <dt>Characters</dt>
+            <dd id="char-count">0</dd>
+          </div>
+          <div class="stat">
+            <dt>At</dt>
+            <dd>
+              <label class="wpm-label" for="wpm">
+                <input
+                  type="number"
+                  id="wpm"
+                  class="wpm-input"
+                  min="80"
+                  max="250"
+                  step="5"
+                  value="120"
+                />
+                <span>wpm</span>
+              </label>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="editor">
+        <div class="editor-toolbar">
+          <button type="button" id="clean-script" class="btn" disabled>
+            Clean script
+          </button>
+        </div>
+        <label class="sr-only" for="script">Video script draft</label>
+        <textarea
+          id="script"
+          class="script-input"
+          placeholder="Paste or type your script here…"
+          spellcheck="true"
+          autofocus
+        ></textarea>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Duration = word count ÷ words per minute. Notes in
+          <code>[brackets]</code> and divider lines (<code>---</code>) are
+          ignored until you clean the script. Adjust wpm for your pace.
+        </p>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
