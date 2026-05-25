@@ -67,33 +67,23 @@ function formatDuration(words, wpm) {
   return { minutes, seconds, totalSeconds };
 }
 
-function escapeMarkdown(text) {
-  return text.replace(/([\\`*_{}[\]()#+.!-])/g, "\\$1");
-}
-
 function lineToMarkdown(line) {
   const trimmed = line.trim();
   if (!trimmed) return "";
   if (isBracketLine(trimmed)) {
-    return `> ${escapeMarkdown(trimmed.slice(1, -1))}`;
+    return `> ${trimmed.slice(1, -1)}`;
   }
   if (isDividerLine(trimmed)) return "---";
-  return escapeMarkdown(line);
+  return line;
 }
 
 function scriptToMarkdown(text) {
-  const words = countWords(text);
-  const wpm = getWpm();
-  const { minutes, seconds } = formatDuration(words, wpm);
-  const body = text
+  return text
     .split("\n")
     .map(lineToMarkdown)
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-
-  const meta = `> **${minutes} min ${seconds} sec** · ${words.toLocaleString()} words · ${wpm} wpm`;
-  return body ? `# Script\n\n${meta}\n\n${body}` : `# Script\n\n${meta}`;
 }
 
 function escapeHtml(text) {
