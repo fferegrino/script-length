@@ -51,6 +51,9 @@
 
       <section class="editor">
         <div class="editor-toolbar">
+          <button type="button" id="render-markdown" class="btn" disabled>
+            Render to markdown
+          </button>
           <button type="button" id="clean-script" class="btn" disabled>
             Clean script
           </button>
@@ -73,6 +76,25 @@
         </p>
       </footer>
     </main>
+
+    <dialog id="markdown-dialog" class="markdown-dialog">
+      <div class="markdown-dialog-header">
+        <h2 class="markdown-dialog-title">Markdown</h2>
+        <button type="button" id="close-markdown" class="btn btn-icon" aria-label="Close">
+          ×
+        </button>
+      </div>
+      <div class="markdown-dialog-actions">
+        <button type="button" id="copy-markdown" class="btn">Copy</button>
+        <button type="button" id="download-markdown" class="btn">Download .md</button>
+      </div>
+      <article id="markdown-preview" class="markdown-preview"></article>
+      <details class="markdown-source-wrap">
+        <summary>Source</summary>
+        <pre class="markdown-source"><code id="markdown-source"></code></pre>
+      </details>
+    </dialog>
+
     <script src="app.js"></script>
   </body>
 </html>

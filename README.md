@@ -16,5 +16,6 @@ Or open `index.html` directly in your browser.
 
 - **Words** — non-empty tokens separated by whitespace; `[notes]` and `---` divider lines are excluded from the count
 - **Clean script** — removes those lines from the editor
+- **Render to markdown** — preview formatted markdown, copy, or download `script.md`
 - **Duration** — `words ÷ wpm`, shown as minutes and seconds
 - **WPM** — default 120 (conversational). Use 130–140 for slower delivery, 160+ for faster.
